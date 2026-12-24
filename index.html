@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>nnp26 — lol</title>
+
+  <style>
+    /* ---------- Цвета ---------- */
+    :root {
+      --bg:   #f6f8fb;
+      --ink:  #1d2a38;
+      --acc:  #1f6fa8;
+      --line: #dfe6ee;
+      --code: #eef2f7;
+    }
+
+    /* ---------- Общее ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      display: flex;
+      font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* ---------- Меню (компьютер: боковая панель) ---------- */
+    nav {
+      position: sticky; top: 0;
+      flex: none; width: 270px; height: 100vh;
+      overflow: auto;
+      padding: 20px 14px;
+      background: #fff;
+      border-right: 1px solid var(--line);
+    }
+    nav h1 { font-size: 17px; margin: 0 8px 12px; }
+    .menu-btn { display: none; }
+    nav a {
+      display: flex; gap: 10px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      color: var(--ink); text-decoration: none; font-size: 14px;
+    }
+    nav a:hover, nav a:focus-visible, nav a.cur { background: var(--code); outline: 0; }
+    nav a.cur { font-weight: 600; }
+    nav b { min-width: 20px; color: var(--acc); }
+
+    /* ---------- Контент ---------- */
+    main { flex: 1; min-width: 0; max-width: 860px; padding: 28px 24px 70px; }
+    section { margin-bottom: 32px; scroll-margin-top: 64px; }
+    h2 { display: flex; gap: 10px; align-items: baseline; margin: 0 0 12px; font-size: 21px; }
+    h2 span { color: var(--acc); font-weight: 700; }
+    .tip {
+      margin: 0 0 22px; padding: 8px 12px;
+      font-size: 13px; color: #5d4b24;
+      background: #fff8e8; border: 1px solid #f0dfb8; border-radius: 8px;
+    }
+
+    /* ---------- Блок с командами ---------- */
+    .blk {
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .blk > * + * { border-top: 1px solid var(--line); }
+    h3 {
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+      margin: 0; padding: 7px 12px;
+      font-size: 14px; font-weight: 600;
+    }
+    h3 em {
+      padding: 0 7px;
+      font-style: normal; font-weight: 400; font-size: 11.5px;
+      color: #8a6200; background: #fff3d6; border-radius: 10px;
+    }
+    pre {
+      margin: 0; padding: 10px 12px;
+      background: var(--code);
+      font: 13px/1.5 ui-monospace, Consolas, monospace;
+      white-space: pre-wrap; word-break: break-word;
+      -webkit-user-select: text; user-select: text;
+    }
+    pre.file { background: #f4f7ec; }
+    .how { margin: 0; padding: 7px 12px; font-size: 13px; }
+    .how code, .tip code {
+      padding: 0 5px;
+      font: 12.5px ui-monospace, Consolas, monospace;
+      color: var(--acc); background: var(--code); border-radius: 4px;
+    }
+
+    /* ---------- Телефон: компактная шапка с выпадающим меню ---------- */
+    @media (max-width: 760px) {
+      body { display: block; }
+      nav {
+        position: sticky; top: 0; z-index: 10;
+        width: auto; height: auto; overflow: visible;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 8px 14px;
+        border-right: 0; border-bottom: 1px solid var(--line);
+      }
+      nav h1 { margin: 0; font-size: 16px; }
+      .menu-btn {
+        display: block;
+        padding: 6px 12px;
+        font: inherit; font-size: 14px; color: var(--acc);
+        background: #fff; border: 1px solid var(--line); border-radius: 8px;
+      }
+      .links {
+        display: none;
+        position: absolute; top: 100%; left: 0; right: 0;
+        max-height: 70vh; overflow: auto;
+        padding: 6px 10px 10px;
+        background: #fff; border-bottom: 1px solid var(--line);
+        box-shadow: 0 8px 16px rgba(0,0,0,.08);
+      }
+      nav.open .links { display: block; }
+      nav a { padding: 9px 8px; font-size: 15px; }
+      main { padding: 16px 12px 60px; }
+      h2 { font-size: 19px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== МЕНЮ =====================
+       Новый раздел: добавь сюда ссылку вида
+       <a href="#t12"><b>12</b>Название</a>
+       и ниже в <main> секцию с id="t12".
+       ================================================ -->
+  <nav>
+    <h1>Че зыришь?</h1>
+    <button type="button" class="menu-btn" aria-expanded="false">Меню ☰</button>
+    <div class="links">
+    <a href="#t1"><b>1</b>Базовая настройка устройств</a>
+    <a href="#t2"><b>2</b>Доступ в Интернет на ISP</a>
+    <a href="#t3"><b>3</b>Локальные учётные записи</a>
+    <a href="#t4"><b>4</b>Настройка Коммутации HQ</a>
+    <a href="#t5"><b>5</b>Безопасный удалённый доступ (SSH)</a>
+    <a href="#t6"><b>6</b>GRE-туннель HQ ↔ BR</a>
+    <a href="#t7"><b>7</b>Динамическая маршрутизация (OSPF)</a>
+    <a href="#t8"><b>8</b>Динамическая трансляция адресов (NAT)</a>
+    <a href="#t9"><b>9</b>DHCP для сети HQ-CLI</a>
+    <a href="#t10"><b>10</b>DNS-сервер на HQ-SRV</a>
+    <a href="#t11"><b>11</b>Часовой пояс</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <p class="tip"><b>vim:</b> <code>i</code> — правка, <code>Esc</code> и <code>:wq</code> — сохранить, <code>:q!</code> — выйти без сохранения.</p>
+
+    <!-- ===== 1. Базовая настройка устройств ===== -->
+    <section id="t1">
+      <h2><span>1</span>Базовая настройка устройств</h2>
+
+      <!-- HQ-RTR -->
+      <div class="blk">
+        <h3>HQ-RTR</h3>
+<pre>enable
+conf t
+hostname hq-rtr
+ip domain-name au-team.irpo
+write memory</pre>
+      </div>
+
+      <!-- BR-RTR -->
+      <div class="blk">
+        <h3>BR-RTR</h3>
+<pre>enable
+conf t
+hostname br-rtr
+ip domain-name au-team.irpo
+write memory</pre>
+      </div>
+
+      <!-- Linux: имя хоста -->
+      <div class="blk">
+        <h3>Linux: имя хоста</h3>
+      <p class="how">HQ-SRV:</p>
+<pre>hostnamectl set-hostname hq-srv.au-team.irpo</pre>
+      <p class="how">BR-SRV, HQ-CLI, ISP — так же, меняется только имя (br-srv, hq-cli, isp):</p>
+<pre>hostnamectl set-hostname br-srv.au-team.irpo</pre>
+      </div>
+
+      <!-- HQ-RTR · VLAN и порт -->
+      <div class="blk">
+        <h3>HQ-RTR · VLAN и порт</h3>
+<pre>enable
+conf t
+interface vl100
+ip address 192.168.100.1/27
+exit
+interface vl200
+ip address 192.168.200.1/24
+exit
+interface vl999
+ip address 192.168.99.1/29
+exit
+port te1
+service-instance te1/vl100
+encapsulation dot1q 100 exact
+rewrite pop 1
+connect ip interface vl100
+exit
+service-instance te1/vl200
+encapsulation dot1q 200 exact
+rewrite pop 1
+connect ip interface vl200
+exit
+service-instance te1/vl999
+encapsulation dot1q 999 exact
+rewrite pop 1
+connect ip interface vl999
+exit
+exit
+write memory</pre>
+      </div>
+
+      <!-- BR-RTR · адрес -->
+      <div class="blk">
+        <h3>BR-RTR · адрес</h3>
+<pre>enable
+conf t
+interface int1
+ip address 192.168.0.1/28
+exit
+port te1
+service-instance te1/int1
+encapsulation untagged
+connect ip interface int1
+exit
+exit
+write memory</pre>
+      </div>
+
+      <!-- HQ-SRV · IP -->
+      <div class="blk">
+        <h3>HQ-SRV · IP</h3>
+<pre>echo 192.168.100.2/27 &gt; /etc/net/ifaces/ens19/ipv4address
+echo default via 192.168.100.1 &gt; /etc/net/ifaces/ens19/ipv4route
+echo nameserver 77.88.8.8 &gt; /etc/net/ifaces/ens19/resolv.conf
+systemctl restart network</pre>
+      </div>
+
+      <!-- BR-SRV · IP -->
+      <div class="blk">
+        <h3>BR-SRV · IP<em>по аналогии</em></h3>
+<pre>echo 192.168.0.2/28 &gt; /etc/net/ifaces/ens19/ipv4address
+echo default via 192.168.0.1 &gt; /etc/net/ifaces/ens19/ipv4route
+echo nameserver 77.88.8.8 &gt; /etc/net/ifaces/ens19/resolv.conf
+systemctl restart network</pre>
+      </div>
+    </section>
+
+    <!-- ===== 2. Доступ в Интернет на ISP ===== -->
+    <section id="t2">
+      <h2><span>2</span>Доступ в Интернет на ISP</h2>
+
+      <!-- ISP · ens20 по DHCP -->
+      <div class="blk">
+        <h3>ISP · ens20 по DHCP</h3>
+      <p class="how"><code>vim /etc/net/ifaces/ens20/options</code> — строку BOOTPROTO заменить на:</p>
+<pre class="file">BOOTPROTO=dhcp</pre>
+<pre>systemctl restart network</pre>
+      </div>
+
+      <!-- ISP · ens18, ens19 -->
+      <div class="blk">
+        <h3>ISP · ens18, ens19</h3>
+<pre>mkdir /etc/net/ifaces/ens{18,19}
+echo -e "TYPE=eth\nBOOTPROTO=static" &gt; /etc/net/ifaces/ens18/options
+cp /etc/net/ifaces/ens18/options /etc/net/ifaces/ens19/
+echo 172.16.1.1/28 &gt; /etc/net/ifaces/ens18/ipv4address
+echo 172.16.2.1/28 &gt; /etc/net/ifaces/ens19/ipv4address
+systemctl restart network</pre>
+      </div>
+
+      <!-- ISP · forwarding и NAT -->
+      <div class="blk">
+        <h3>ISP · forwarding и NAT</h3>
+      <p class="how"><code>vim /etc/net/sysctl.conf</code> — строку net.ipv4.ip_forward привести к виду:</p>
+<pre class="file">net.ipv4.ip_forward = 1</pre>
+<pre>systemctl restart network
+apt-get update &amp;&amp; apt-get install -y iptables
+iptables -t nat -A POSTROUTING -s 172.16.1.0/28 -o ens20 -j MASQUERADE
+iptables -t nat -A POSTROUTING -s 172.16.2.0/28 -o ens20 -j MASQUERADE
+iptables-save &gt;&gt; /etc/sysconfig/iptables
+systemctl enable --now iptables</pre>
+      </div>
+
+      <!-- HQ-RTR -->
+      <div class="blk">
+        <h3>HQ-RTR</h3>
+<pre>enable
+conf t
+interface isp
+ip address 172.16.1.2/28
+exit
+ip route 0.0.0.0/0 172.16.1.1
+port te0
+service-instance te0/isp
+encapsulation untagged
+connect ip interface isp
+exit
+exit
+write memory</pre>
+      </div>
+
+      <!-- BR-RTR -->
+      <div class="blk">
+        <h3>BR-RTR</h3>
+<pre>enable
+conf t
+interface isp
+ip address 172.16.2.2/28
+exit
+ip route 0.0.0.0/0 172.16.2.1
+port te0
+service-instance te0/isp
+encapsulation untagged
+connect ip interface isp
+exit
+exit
+write memory</pre>
+      </div>
+    </section>
+
+    <!-- ===== 3. Локальные учётные записи ===== -->
+    <section id="t3">
+      <h2><span>3</span>Локальные учётные записи</h2>
+
+      <!-- HQ-SRV и BR-SRV -->
+      <div class="blk">
+        <h3>HQ-SRV и BR-SRV</h3>
+<pre>useradd sshuser -u 2026
+passwd sshuser
+usermod -aG wheel sshuser
+echo "sshuser ALL=(ALL:ALL) NOPASSWD: ALL" &gt;&gt; /etc/sudoers</pre>
+      <p class="how">Пароль: P@ssw0rd</p>
+      </div>
+
+      <!-- HQ-RTR и BR-RTR -->
+      <div class="blk">
+        <h3>HQ-RTR и BR-RTR</h3>
+<pre>enable
+conf t
+username net_admin
+password P@ssw0rd
+role admin
+exit
+write memory</pre>
+      </div>
+    </section>
+
+    <!-- ===== 4. Настройка Коммутации HQ ===== -->
+    <section id="t4">
+      <h2><span>4</span>Настройка Коммутации HQ</h2>
+
+      <!-- HQ-SW · trunk -->
+      <div class="blk">
+        <h3>HQ-SW · trunk</h3>
+<pre>ovs-vsctl add-port bri ens18 trunks=100,200,999</pre>
+      </div>
+
+      <!-- HQ-SRV · проверка -->
+      <div class="blk">
+        <h3>HQ-SRV · проверка</h3>
+<pre>ping 192.168.100.1</pre>
+      </div>
+    </section>
+
+    <!-- ===== 5. Безопасный удалённый доступ (SSH) ===== -->
+    <section id="t5">
+      <h2><span>5</span>Безопасный удалённый доступ (SSH)</h2>
+
+      <!-- HQ-SRV и BR-SRV -->
+      <div class="blk">
+        <h3>HQ-SRV и BR-SRV</h3>
+      <p class="how"><code>vim /etc/openssh/sshd_config</code> — удалить старые строки Port, AllowUsers, MaxAuthTries, Banner и дописать в конец:</p>
+<pre class="file">Port 2026
+AllowUsers sshuser
+MaxAuthTries 2
+Banner /etc/openssh/banner</pre>
+<pre>echo "Authorized access only" &gt; /etc/openssh/banner
+systemctl restart sshd</pre>
+      </div>
+    </section>
+
+    <!-- ===== 6. GRE-туннель HQ ↔ BR ===== -->
+    <section id="t6">
+      <h2><span>6</span>GRE-туннель HQ ↔ BR</h2>
+
+      <!-- HQ-RTR -->
+      <div class="blk">
+        <h3>HQ-RTR</h3>
+<pre>enable
+conf t
+interface tunnel.0
+ip address 10.10.10.1/30
+ip tunnel 172.16.1.2 172.16.2.2 mode gre
+exit
+write memory</pre>
+      </div>
+
+      <!-- BR-RTR -->
+      <div class="blk">
+        <h3>BR-RTR</h3>
+<pre>enable
+conf t
+interface tunnel.0
+ip address 10.10.10.2/30
+ip tunnel 172.16.2.2 172.16.1.2 mode gre
+exit
+write memory</pre>
+      </div>
+    </section>
+
+    <!-- ===== 7. Динамическая маршрутизация (OSPF) ===== -->
+    <section id="t7">
+      <h2><span>7</span>Динамическая маршрутизация (OSPF)</h2>
+
+      <!-- HQ-RTR -->
+      <div class="blk">
+        <h3>HQ-RTR</h3>
+<pre>enable
+conf t
+router ospf 1
+ospf router-id 10.10.10.1
+passive-interface default
+no passive-interface tunnel.0
+network 10.10.10.0/30 area 0
+network 192.168.100.0/27 area 0
+network 192.168.200.0/24 area 0
+network 192.168.99.0/29 area 0
+exit
+interface tunnel.0
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 P@ssw0rd
+exit
+write memory</pre>
+      </div>
+
+      <!-- BR-RTR -->
+      <div class="blk">
+        <h3>BR-RTR</h3>
+<pre>enable
+conf t
+router ospf 1
+ospf router-id 10.10.10.2
+passive-interface default
+no passive-interface tunnel.0
+network 192.168.0.0/28 area 0
+network 10.10.10.0/30 area 0
+exit
+interface tunnel.0
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 P@ssw0rd
+exit
+write memory</pre>
+      </div>
+
+      <!-- Проверка -->
+      <div class="blk">
+        <h3>Проверка</h3>
+      <p class="how">HQ-SRV:</p>
+<pre>ping 192.168.0.2</pre>
+      <p class="how">BR-SRV:</p>
+<pre>ping 192.168.100.2</pre>
+      </div>
+    </section>
+
+    <!-- ===== 8. Динамическая трансляция адресов (NAT) ===== -->
+    <section id="t8">
+      <h2><span>8</span>Динамическая трансляция адресов (NAT)</h2>
+
+      <!-- HQ-RTR -->
+      <div class="blk">
+        <h3>HQ-RTR</h3>
+<pre>enable
+conf t
+interface isp
+ip nat outside
+exit
+interface vl100
+ip nat inside
+exit
+interface vl200
+ip nat inside
+exit
+interface vl999
+ip nat inside
+exit
+ip nat pool VLAN100 192.168.100.1-192.168.100.30
+ip nat pool VLAN200 192.168.200.1-192.168.200.254
+ip nat pool VLAN999 192.168.99.1-192.168.99.6
+ip nat source dynamic inside-to-outside pool VLAN100 overload interface isp
+ip nat source dynamic inside-to-outside pool VLAN200 overload interface isp
+ip nat source dynamic inside-to-outside pool VLAN999 overload interface isp
+write memory</pre>
+      </div>
+
+      <!-- BR-RTR -->
+      <div class="blk">
+        <h3>BR-RTR</h3>
+<pre>enable
+conf t
+interface isp
+ip nat outside
+exit
+interface int1
+ip nat inside
+exit
+ip nat pool BR-Net 192.168.0.1-192.168.0.14
+ip nat source dynamic inside-to-outside pool BR-Net overload interface isp
+write memory</pre>
+      </div>
+
+      <!-- Проверка (HQ-SRV, BR-SRV) -->
+      <div class="blk">
+        <h3>Проверка (HQ-SRV, BR-SRV)</h3>
+<pre>ping 77.88.8.8</pre>
+      </div>
+    </section>
+
+    <!-- ===== 9. DHCP для сети HQ-CLI ===== -->
+    <section id="t9">
+      <h2><span>9</span>DHCP для сети HQ-CLI</h2>
+
+      <!-- HQ-RTR -->
+      <div class="blk">
+        <h3>HQ-RTR</h3>
+<pre>enable
+conf t
+ip pool VLAN200 192.168.200.2-192.168.200.254
+dhcp-server 1
+pool VLAN200 1
+mask 24
+gateway 192.168.200.1
+dns 192.168.100.2
+domain-name au-team.irpo
+exit
+exit
+interface vl200
+dhcp-server 1
+exit
+write memory</pre>
+      </div>
+
+      <!-- HQ-CLI -->
+      <div class="blk">
+        <h3>HQ-CLI<em>по аналогии</em></h3>
+<pre>mkdir -p /etc/net/ifaces/ens19</pre>
+      <p class="how"><code>vim /etc/net/ifaces/ens19/options</code> — создать файл:</p>
+<pre class="file">TYPE=eth
+BOOTPROTO=dhcp</pre>
+<pre>systemctl restart network</pre>
+      </div>
+    </section>
+
+    <!-- ===== 10. DNS-сервер на HQ-SRV ===== -->
+    <section id="t10">
+      <h2><span>10</span>DNS-сервер на HQ-SRV</h2>
+
+      <!-- HQ-SRV · установка -->
+      <div class="blk">
+        <h3>HQ-SRV · установка</h3>
+<pre>apt-get update &amp;&amp; apt-get install -y bind bind-utils</pre>
+      <p class="how"><code>vim /var/lib/bind/etc/options.conf</code> — эти строки найти (раскомментировать) и привести к виду:</p>
+<pre class="file">listen-on { 192.168.100.2; };
+listen-on-v6 { none; };
+forwarders { 77.88.8.8; };
+allow-query { any; };</pre>
+      </div>
+
+      <!-- HQ-SRV · зоны -->
+      <div class="blk">
+        <h3>HQ-SRV · зоны</h3>
+      <p class="how"><code>vim /var/lib/bind/etc/rfc1912.conf</code> — дописать в конец:</p>
+<pre class="file">zone "au-team.irpo" { type master; file "au-team.irpo"; };
+zone "100.168.192.in-addr.arpa" { type master; file "100.168.192.in-addr.arpa"; };
+zone "200.168.192.in-addr.arpa" { type master; file "200.168.192.in-addr.arpa"; };</pre>
+      <p class="how"><code>vim /var/lib/bind/etc/zone/au-team.irpo</code> — новый файл:</p>
+<pre class="file">$TTL 1D
+@ IN SOA au-team.irpo. root.au-team.irpo. 1 12H 1H 1W 1H
+@ IN NS au-team.irpo.
+@ IN A 192.168.100.2
+hq-srv IN A 192.168.100.2
+hq-cli IN A 192.168.200.2
+hq-rtr IN A 192.168.100.1
+hq-rtr IN A 192.168.200.1
+hq-rtr IN A 192.168.99.1
+docker IN A 172.16.1.1
+web IN A 172.16.2.1
+br-srv IN A 192.168.0.2
+br-rtr IN A 192.168.0.1</pre>
+      <p class="how"><code>vim /var/lib/bind/etc/zone/100.168.192.in-addr.arpa</code> — новый файл:</p>
+<pre class="file">$TTL 1D
+@ IN SOA au-team.irpo. root.au-team.irpo. 1 12H 1H 1W 1H
+@ IN NS au-team.irpo.
+1 IN PTR hq-rtr.au-team.irpo.
+2 IN PTR hq-srv.au-team.irpo.</pre>
+      <p class="how"><code>vim /var/lib/bind/etc/zone/200.168.192.in-addr.arpa</code> — новый файл:</p>
+<pre class="file">$TTL 1D
+@ IN SOA au-team.irpo. root.au-team.irpo. 1 12H 1H 1W 1H
+@ IN NS au-team.irpo.
+1 IN PTR hq-rtr.au-team.irpo.
+2 IN PTR hq-cli.au-team.irpo.</pre>
+      </div>
+
+      <!-- HQ-SRV · запуск -->
+      <div class="blk">
+        <h3>HQ-SRV · запуск</h3>
+<pre>rndc-confgen | head -5 &gt; /var/lib/bind/etc/rndc.key
+chown -R root:named /var/lib/bind/etc/zone/*
+named-checkconf -z
+systemctl enable --now bind</pre>
+      </div>
+
+      <!-- HQ-CLI · проверка -->
+      <div class="blk">
+        <h3>HQ-CLI · проверка</h3>
+<pre>host hq-srv.au-team.irpo
+host br-srv.au-team.irpo
+host 192.168.100.1
+ping ya.ru</pre>
+      </div>
+    </section>
+
+    <!-- ===== 11. Часовой пояс ===== -->
+    <section id="t11">
+      <h2><span>11</span>Часовой пояс</h2>
+
+      <!-- HQ-RTR и BR-RTR -->
+      <div class="blk">
+        <h3>HQ-RTR и BR-RTR</h3>
+<pre>conf t
+ntp timezone utc+3
+write memory</pre>
+      </div>
+
+      <!-- ISP, HQ-SRV, HQ-CLI, BR-SRV -->
+      <div class="blk">
+        <h3>ISP, HQ-SRV, HQ-CLI, BR-SRV</h3>
+<pre>apt-get install -y tzdata
+timedatectl set-timezone Europe/Moscow</pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Меню на телефоне: открыть/закрыть, закрывать после выбора раздела
+    const nav = document.querySelector('nav');
+    const btn = document.querySelector('.menu-btn');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    nav.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => nav.classList.remove('open')));
+
+    // Подсветка текущего раздела в меню при прокрутке
+    const links = [...document.querySelectorAll('nav a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('main section').forEach(s => spy.observe(s));
+  </script>
+
+</body>
+</html>
